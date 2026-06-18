@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ink: #1c1512;
+    --color-paper: #e8e1cc;
+    --color-milk: #f6f1e4;
+    --color-verdigris: #5e7468;
+    --color-stamp: #9c3b2e;
+    --color-warm-grey: #6b6258;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-verdigris/20 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-verdigris;
+  }
+}
+
+@layer components {
+  .brew-ticket {
+    @apply relative bg-milk font-mono text-sm text-ink shadow-sm;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 6px,
+      var(--color-paper) 6px,
+      var(--color-paper) 8px
+    );
+    background-size: 12px 8px;
+    background-repeat: repeat-x;
+    background-position: top;
+    padding-top: 1.25rem;
+  }
+
+  .brew-ticket::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: radial-gradient(
+        circle at 6px 4px,
+        var(--color-paper) 3px,
+        transparent 3.5px
+      )
+      repeat-x;
+    background-size: 12px 8px;
+  }
+
+  .brew-ticket--animate {
+    @apply animate-ticket-print;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brew-ticket--animate {
+      @apply animate-none opacity-100;
+    }
+  }
+
+  .menu-row-hover {
+    @apply transition-colors duration-150;
+  }
+
+  .menu-row-hover:hover {
+    @apply bg-milk/60;
+  }
+
+  .stamped-card {
+    @apply border-2 border-dashed border-verdigris/40 bg-milk p-6;
+  }
+}
